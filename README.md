@@ -90,6 +90,7 @@ App: `http://localhost:8080/` · health: `/health` · metrics: `/metrics`
 - **Spring 6 / Jakarta EE is explicitly out of scope** for this codebase; staying on javax keeps the WAR deployable on Servlet 3/4 containers with JDK 8.
 - Resolved tree snapshot: `dependency-tree.txt` and runtime lock list `dependencies.lock` (regenerate with `make dependency-tree`).
 - Dependabot opens weekly Maven update PRs; CI runs OWASP Dependency-Check.
+- OWASP scans need a free [NVD API key](https://nvd.nist.gov/developers/request-an-api-key) stored as repository secret `NVD_API_KEY`. Without it (and without a restored NVD cache), the audit job skips with a warning; Dependabot PRs skip the job entirely.
 
 ## Project layout
 
@@ -100,3 +101,11 @@ Makefile               bootstrap | test | lint | verify | package
 config/checkstyle/     Checkstyle rules enforced in CI
 src/test/resources/testng.xml
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Release notes live in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
