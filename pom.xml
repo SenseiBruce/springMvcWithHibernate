@@ -334,6 +334,10 @@
 				<configuration>
 					<failBuildOnCVSS>11</failBuildOnCVSS>
 					<format>HTML</format>
+					<nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
+					<nvdApiDelay>4000</nvdApiDelay>
+					<nvdValidForHours>168</nvdValidForHours>
+					<dataDirectory>${project.basedir}/.owasp-nvd</dataDirectory>
 					<suppressionFiles/>
 				</configuration>
 			</plugin>
